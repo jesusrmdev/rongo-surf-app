@@ -10,8 +10,14 @@ const adapter = new PrismaNeon({ connectionString: process.env.DATABASE_URL! });
 const prisma = new PrismaClient({ adapter });
 
 async function main() {
-  const adminPassword = bcrypt.hashSync("***REDACTED***", 12);
-  const userPassword = bcrypt.hashSync("***REDACTED***", 12);
+  const adminPlain = process.env.SEED_ADMIN_PASSWORD;
+  const userPlain = process.env.SEED_USER_PASSWORD;
+  if (!adminPlain || !userPlain) {
+    throw new Error("SEED_ADMIN_PASSWORD and SEED_USER_PASSWORD env vars are required");
+  }
+
+  const adminPassword = bcrypt.hashSync(adminPlain, 12);
+  const userPassword = bcrypt.hashSync(userPlain, 12);
 
   await prisma.user.upsert({
     where: { email: "admin@surfnaturemurcia.com" },

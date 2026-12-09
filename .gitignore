@@ -44,3 +44,7 @@ yarn-error.log*
 next-env.d.ts
 
 /src/generated/prisma
+# SQLite local/dev DB (never commit)
+dev.db
+dev.db-shm
+dev.db-wal
