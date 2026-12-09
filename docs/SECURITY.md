@@ -65,6 +65,12 @@ Implementation in `src/lib/auth.ts`:
 - **Comparison:** `bcrypt.compare()` on login
 - **Min length:** 8 characters (server + client validation)
 
+## Secrets and local data
+
+- **Secrets:** `SESSION_SECRET`, `DATABASE_URL`, `DIRECT_URL` and seed credentials are provided via environment variables and must never be committed.
+- **Seed:** `scripts/seed.ts` requires `SEED_ADMIN_PASSWORD` and `SEED_USER_PASSWORD`; it contains no default passwords.
+- **Local DB files:** Local SQLite/dev artifacts (`*.db`, `*.db-shm`, `*.db-wal`) are gitignored and must not be committed.
+
 ## JWT Security
 
 - **Algorithm:** HS256 (symmetric)

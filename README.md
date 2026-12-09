@@ -154,8 +154,8 @@ npm install
 # Run database migrations
 npx prisma migrate dev
 
-# Seed the database
-npm run seed
+# Seed the database (requires SEED_ADMIN_PASSWORD and SEED_USER_PASSWORD)
+SEED_ADMIN_PASSWORD='...' SEED_USER_PASSWORD='...' npm run seed
 
 # Start development server
 npm run dev

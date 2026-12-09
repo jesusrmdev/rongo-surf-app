@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.2.1] - 2026-12-09
+
+### Security
+- Removed tracked local DB artifacts (`dev.db*`, `prisma/dev.db*`) from the repository and added gitignore rules to prevent committing local database files.
+- Hardened `scripts/seed.ts`: removed hardcoded credentials and require `SEED_ADMIN_PASSWORD` / `SEED_USER_PASSWORD` environment variables.
+
 ## [1.2.0] - 2026-07-21
 
 ### Added
